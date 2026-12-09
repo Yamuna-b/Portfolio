@@ -1,7 +1,7 @@
 import { Icons } from "@/components/icons";
-import { HomeIcon, FolderIcon, Award, BookOpen, Cpu, ShieldCheck } from "lucide-react";
-import { faReact, faNodeJs, faGitAlt, faTypescript, faDocker, faPython, faJava, faJs, faHtml5, faCss3Alt } from "@fortawesome/free-brands-svg-icons";
-import { faLeaf, faDatabase, faServer, faCloud, faBrain, faCode } from "@fortawesome/free-solid-svg-icons";
+import { HomeIcon, FolderIcon, Award, BookOpen, ShieldCheck } from "lucide-react";
+import { faReact, faNodeJs, faGitAlt, faTypescript, faDocker, faPython, faJava, faJs, faHtml5, faCss3Alt, faAws } from "@fortawesome/free-brands-svg-icons";
+import { faLeaf, faDatabase, faServer, faBrain, faCode, faVial } from "@fortawesome/free-solid-svg-icons";
 
 export const DATA = {
   name: "Yamuna B",
@@ -9,17 +9,18 @@ export const DATA = {
   url: "https://yamuna-b.vercel.app",
   location: "Madurai, Tamil Nadu, India",
   locationLink: "https://www.google.com/maps/place/Madurai,+Tamil+Nadu",
-  description: "Backend / Cloud Engineer with AI specialization",
+  relocation: "Open to relocate across India",
+  description: "Software Engineer | Backend, Cloud & AI/ML",
   summary:
-    "**[[highlight:Backend & Cloud Engineer]]** specializing in AI integration, based in Madurai, India.\n\nFinal-year Computer Science student at **Velammal College of Engineering and Technology** (Graduating 2027).\n\nI turn ideas into dependable systems — building REST APIs, connecting databases & AWS cloud services, handling deployment & monitoring, and integrating GenAI features when needed.\n\nGrowing deeper in AWS across compute, storage, networking, security, IAM, infrastructure as code, observability, and cost optimization.",
+    "Final-year Computer Science student at **Velammal College of Engineering and Technology** (graduating 2027), based in Madurai, India.\n\nI build dependable software: REST APIs, full-stack web apps, database-backed services, and ML-powered features. I containerize and deploy my work with Docker and GitHub Actions, and I add logging and health checks so it's easy to run and debug.\n\nCurrently strengthening my cloud skills with AWS, infrastructure as code, and observability.",
 
   avatarUrl: "/yamuna-portrait.webp",
-  
+
   stats: [
-    { value: "140+", label: "GitHub contributions in last year", href: "https://github.com/Yamuna-b" },
-    { value: "324", label: "LeetCode problems solved", href: "https://leetcode.com/u/Yamuna_bsvy/" },
+    { value: "156", label: "GitHub contributions in the last year", href: "https://github.com/Yamuna-b" },
+    { value: "327", label: "LeetCode problems solved", href: "https://leetcode.com/u/Yamuna_bsvy/" },
     { value: "IEEE 2025", label: "Conference Research Publication", href: "https://ieeexplore.ieee.org/document/10986878" },
-    { value: "1st Place", label: "3x Project & Design Competition Winner", href: "https://www.linkedin.com/in/yamuna-bsvy/" },
+    { value: "3 first-place wins:", label: "Designthon, Techathon (Gold Rank), DesignVerse", href: "https://www.linkedin.com/in/yamuna-bsvy/" },
   ],
 
   quotes: [
@@ -36,6 +37,7 @@ export const DATA = {
     { step: "04", name: "Backend services", description: "Business logic & auth" },
     { step: "05", name: "Database", description: "Relational & NoSQL schemas" },
     { step: "06", name: "Cloud deployment", description: "CI/CD & cloud infrastructure" },
+    { step: "07", name: "Test & Monitor", description: "Pytest, health checks, structured logging" },
   ],
 
   skills: [
@@ -44,21 +46,22 @@ export const DATA = {
     { name: "C++", icon: faCode, category: "Languages" },
     { name: "JavaScript", icon: faJs, category: "Languages" },
     { name: "TypeScript", icon: faTypescript, category: "Languages" },
-    { name: "HTML5", icon: faHtml5, category: "Frontend" },
-    { name: "CSS3", icon: faCss3Alt, category: "Frontend" },
-    { name: "React", icon: faReact, category: "Frontend" },
     { name: "FastAPI", icon: faServer, category: "Backend" },
     { name: "Node.js", icon: faNodeJs, category: "Backend" },
     { name: "Express.js", icon: faServer, category: "Backend" },
     { name: "REST APIs", icon: faServer, category: "Backend" },
-    { name: "PostgreSQL", icon: faDatabase, category: "Database" },
-    { name: "MongoDB", icon: faLeaf, category: "Database" },
-    { name: "SQLite", icon: faDatabase, category: "Database" },
+    { name: "Pytest", icon: faVial, category: "Backend" },
+    { name: "HTML5", icon: faHtml5, category: "Frontend" },
+    { name: "CSS3", icon: faCss3Alt, category: "Frontend" },
+    { name: "React", icon: faReact, category: "Frontend" },
+    { name: "PostgreSQL", icon: faDatabase, category: "Databases" },
+    { name: "MongoDB", icon: faLeaf, category: "Databases" },
+    { name: "SQLite", icon: faDatabase, category: "Databases" },
     { name: "Docker", icon: faDocker, category: "DevOps & Cloud" },
     { name: "Git", icon: faGitAlt, category: "DevOps & Cloud" },
     { name: "GitHub Actions", customIcon: Icons.github, category: "DevOps & Cloud" },
-    { name: "AWS", icon: faCloud, category: "DevOps & Cloud" },
-    { name: "scikit-learn", icon: faBrain, category: "AI & ML" },
+    { name: "AWS (learning)", icon: faAws, category: "DevOps & Cloud" },
+    { name: "scikit-learn", icon: faBrain, category: "ML/Data" },
   ],
 
   tools: [
@@ -82,9 +85,9 @@ export const DATA = {
     },
     {
       name: "AWS",
-      description: "Cloud infrastructure spanning compute, storage, networking, security, IAM, and observability.",
+      description: "Cloud infrastructure learning path across compute, storage, IaC, and observability.",
       href: "https://aws.amazon.com",
-      icon: faCloud,
+      icon: faAws,
     },
     {
       name: "PostgreSQL & MongoDB",
@@ -96,10 +99,10 @@ export const DATA = {
 
   navbar: [
     { href: "/", icon: HomeIcon, label: "Home" },
-    { href: "#projects", icon: FolderIcon, label: "Projects" },
-    { href: "#achievements", icon: Award, label: "Achievements" },
-    { href: "#certifications", icon: ShieldCheck, label: "Certifications" },
-    { href: "#education", icon: BookOpen, label: "Education" },
+    { href: "/#projects", icon: FolderIcon, label: "Projects" },
+    { href: "/#achievements", icon: Award, label: "Achievements" },
+    { href: "/#certifications", icon: ShieldCheck, label: "Certifications" },
+    { href: "/#education", icon: BookOpen, label: "Education" },
   ],
 
   contact: {
@@ -145,13 +148,13 @@ export const DATA = {
       href: "https://github.com/Yamuna-b",
       badges: ["Internship"],
       location: "Madurai, India",
-      title: "Cloud & Full Stack Web Intern",
+      title: "Full Stack Web Intern",
       logoUrl: "/stuffs/Logos/Reccsarlogo.jpg",
-      start: "2025",
-      end: "2025",
-      impact: "Built real-time chat widget & NammaOorFix civic portal",
+      start: "Jun 2025",
+      end: "Jun 2025",
+      impact: "Built real-time support chat widget & NammaOorFix civic portal",
       description:
-        "Built client-support-realtime-chat widget with authentication, agent assignment, and live messaging using Socket.io, Node.js, Express, and Firebase. Developed NammaOorFix full-stack civic issue reporting portal with React/Vite frontend, Node.js/Express + MongoDB backend, JWT auth, geospatial clustering, and officer dashboards.",
+        "Built a real-time support chat widget (Socket.io, Node.js, Express, Firebase) with authentication and agent assignment. Developed NammaOorFix, a full-stack civic issue portal with React, Node.js, MongoDB, JWT auth, geospatial clustering, and officer dashboards.",
       links: [
         {
           type: "NammaOorFix GitHub",
@@ -172,16 +175,21 @@ export const DATA = {
       location: "Madurai, India",
       title: "Web Development Intern",
       logoUrl: "/stuffs/Logos/kevelllogo.jpg",
-      start: "2024",
-      end: "2024",
-      impact: "Designed Petimony pet site & RailwayPorterSeva static booking UI",
+      start: "Dec 2024",
+      end: "Dec 2024",
+      impact: "Built Petimony multi-page site & RailwayPorterSeva booking UI",
       description:
-        "Designed and implemented Petimony responsive multi-page pet products site with clean UI, mobile layout, and interactive elements. Built RailwayPorterSeva static booking UI for station porter assistance using HTML, CSS, JavaScript.",
+        "Built responsive front-end projects, including the Petimony multi-page site and the RailwayPorterSeva booking UI, using HTML, CSS, and JavaScript.",
       links: [
         {
           type: "Petimony GitHub",
           href: "https://github.com/Yamuna-b/Petimony",
           icon: <Icons.github className="size-3" />,
+        },
+        {
+          type: "Petimony Live",
+          href: "https://petimony.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
         },
         {
           type: "PorterSeva GitHub",
@@ -203,7 +211,7 @@ export const DATA = {
     },
     {
       school: "Velammal Bodhi Campus",
-      href: "#",
+      href: "",
       degree: "Higher Secondary Education",
       logoUrl: "/stuffs/Logos/Vbcalogo.jpg",
       start: "2017",
@@ -211,7 +219,7 @@ export const DATA = {
     },
     {
       school: "TVS Matriculation Higher Secondary School",
-      href: "#",
+      href: "",
       degree: "Secondary School Education",
       logoUrl: "/stuffs/Logos/Tvslogo.jpg",
       start: "2011",
@@ -222,19 +230,23 @@ export const DATA = {
   projects: [
     {
       title: "MoneyMirror",
+      category: "featured" as const,
       href: "https://github.com/Yamuna-b/MoneyMirror",
       dates: "2024",
       active: true,
       description:
-        "Personal finance digital twin—enter salary, EMIs, savings, and expenses to simulate cash flow, runway, and low-balance risk over short-term horizons. Make future cash-flow pressure visible before it becomes a surprise.",
+        "Personal finance digital twin that simulates cash flow, runway, and low-balance risk from salary, EMIs, savings, and expenses. FastAPI backend with PostgreSQL, containerized with Docker, tested and built through GitHub Actions, and deployed on AWS and Hugging Face Spaces.",
       technologies: [
         "Python",
         "FastAPI",
+        "SQLAlchemy",
         "PostgreSQL",
         "SQLite",
         "Docker",
         "GitHub Actions",
-        "Hugging Face",
+        "Pytest",
+        "AWS",
+        "Hugging Face Spaces",
       ],
       links: [
         {
@@ -247,18 +259,28 @@ export const DATA = {
           href: "https://drive.google.com/file/d/1H01AjMrU8kZ_mYTkO4IgUO7lQl5zsw2s/view?usp=sharing",
           icon: <Icons.globe className="size-3" />,
         },
-        { type: "Live Website", href: "https://yamunabalamurugan-moneymirror.hf.space/", icon: <Icons.globe className="size-3" /> },
+        {
+          type: "Live Website (AWS)",
+          href: "http://moneymirror-prod-alb-2116618089.ap-south-1.elb.amazonaws.com/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Hugging Face Space",
+          href: "https://yamunabalamurugan-moneymirror.hf.space/",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "/stuffs/Projects/MoneyMirror.png",
       video: "",
     },
     {
-      title: "LogBeacon",
-      href: "https://github.com/Yamuna-b/LogBeacon",
+      title: "LogLens",
+      category: "featured" as const,
+      href: "https://github.com/Yamuna-b/LogLens",
       dates: "2024",
       active: true,
       description:
-        "Log analysis backend that ingests structured logs and supports filtering by time, level, service, and search text, with incident linking and optional summarization. Turn noisy logs into searchable, structured incident intelligence.",
+        "Log analysis platform that ingests structured logs, filters by time, level, service, and text, and links related entries into incidents with optional AI-powered debugging summaries. Built with Node.js, Express, PostgreSQL, Prisma, and Zod validation, with a React frontend.",
       technologies: [
         "React",
         "Vite",
@@ -274,7 +296,7 @@ export const DATA = {
       links: [
         {
           type: "GitHub",
-          href: "https://github.com/Yamuna-b/LogBeacon",
+          href: "https://github.com/Yamuna-b/LogLens",
           icon: <Icons.github className="size-3" />,
         },
         {
@@ -282,18 +304,23 @@ export const DATA = {
           href: "https://drive.google.com/file/d/1VIW1KpCmgK-CLCpHbwdMd8BppwnZfHd-/view?usp=sharing",
           icon: <Icons.globe className="size-3" />,
         },
-        { type: "Live Website", href: "https://logbeacon.onslate.in", icon: <Icons.globe className="size-3" /> },
+        {
+          type: "Live Website",
+          href: "https://log-lens-umber.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "/stuffs/Projects/LogBeacon.png",
       video: "",
     },
     {
       title: "MarineTaxaAi",
+      category: "featured" as const,
       href: "https://github.com/Yamuna-b/MarineTaxaAi",
       dates: "2024",
       active: true,
       description:
-        "Python-based eDNA pipeline that encodes FASTQ/CSV sequence data into k-mer and GC-content features and predicts marine species using scikit-learn models. Make sequence-based marine classification easier to inspect and explain.",
+        "Machine learning pipeline that turns FASTQ/CSV sequence data into k-mer and GC-content features and predicts marine species with scikit-learn. Includes a FastAPI service, a Streamlit interface, and Plotly visualizations that make predictions easy to inspect.",
       technologies: [
         "Python",
         "FastAPI",
@@ -316,15 +343,25 @@ export const DATA = {
           href: "https://drive.google.com/file/d/1aZN2iFA1QZwSP_ftBbqv21tr_xtpykPB/view?usp=sharing",
           icon: <Icons.globe className="size-3" />,
         },
-        { type: "Live Website", href: "https://marine-taxa-ai.vercel.app", icon: <Icons.globe className="size-3" /> },
+        {
+          type: "Live Website",
+          href: "https://marine-taxa-ai.vercel.app",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Streamlit App",
+          href: "https://marinetaxa-ai.streamlit.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "/stuffs/Projects/MarineTaxaAI.png",
       video: "",
     },
     {
       title: "NammaOorFix",
+      category: "featured" as const,
       href: "https://github.com/Yamuna-b/NammaOorFix",
-      dates: "2024",
+      dates: "2025",
       active: true,
       description:
         "Full-stack civic issue reporting portal with React/Vite frontend and Node.js/Express + MongoDB backend, including JWT auth, geospatial clustering, and officer dashboards.",
@@ -352,8 +389,9 @@ export const DATA = {
     },
     {
       title: "Realtime Support Chat",
+      category: "featured" as const,
       href: "https://github.com/Yamuna-b/client-support-realtime-chat",
-      dates: "2024",
+      dates: "2025",
       active: true,
       description:
         "Real-time helpdesk widget with authentication, agent assignment, chat history, and live messaging between clients and support staff.",
@@ -378,6 +416,7 @@ export const DATA = {
     },
     {
       title: "Petimony",
+      category: "other" as const,
       href: "https://github.com/Yamuna-b/Petimony",
       dates: "2024",
       active: true,
@@ -396,12 +435,18 @@ export const DATA = {
           href: "https://github.com/Yamuna-b/Petimony",
           icon: <Icons.github className="size-3" />,
         },
+        {
+          type: "Live Website",
+          href: "https://petimony.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
       ],
       image: "/stuffs/Experience/Internship 1/Petimony.png",
       video: "",
     },
     {
       title: "RailwayPorterSeva",
+      category: "other" as const,
       href: "https://github.com/Yamuna-b/PorterSeva",
       dates: "2024",
       active: true,
@@ -426,8 +471,9 @@ export const DATA = {
     },
     {
       title: "ExoVision AI (Exoplanets)",
+      category: "other" as const,
       href: "https://github.com/Yamuna-b/ExoVision-SpaceApp",
-      dates: "NASA Space Apps Project",
+      dates: "NASA Space Apps",
       active: true,
       description:
         "Built an AI-powered platform for classifying exoplanet candidates from NASA Kepler, K2, and TESS datasets using Random Forest and SVM models, with interactive visualizations and explainable AI.",
@@ -442,7 +488,13 @@ export const DATA = {
         "SQLite",
         "Docker",
       ],
-      links: [{ type: "GitHub", href: "https://github.com/Yamuna-b/ExoVision-SpaceApp", icon: <Icons.github className="size-3" /> }],
+      links: [
+        {
+          type: "GitHub",
+          href: "https://github.com/Yamuna-b/ExoVision-SpaceApp",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
       image: "/projects/exovision-ai.png",
       video: "",
     },
@@ -450,24 +502,25 @@ export const DATA = {
 
   publication: {
     title: "IEEE AIDE 2025",
-    description: "Carbon footprint awareness and mitigation research presented as an IEEE conference publication.",
+    description:
+      "ECOSAUR: Carbon footprint awareness and mitigation research published and presented at IEEE AIDE 2025 (NMAM-IT).",
     link: "https://ieeexplore.ieee.org/document/10986878",
     image: "/stuffs/Experience/IEEE.png",
   },
 
   achievements: [
     {
-      title: "Kalasalingam - Designthon First Place",
+      title: "Kalasalingam Academy of Research and Education — Designthon First Place",
       link: "https://www.linkedin.com/posts/yamuna-bsvy_designathon-euphoria2024-teamwork-activity-7252674792670023680-_OI7",
       image: "/stuffs/Certification/First price Awards/Kalasalingam.png",
     },
     {
-      title: "Sri Ramakrishna - Techathon Gold Rank",
+      title: "Sri Ramakrishna Institute of Technology — Techathon Gold Rank",
       link: "https://www.linkedin.com/posts/yamuna-bsvy_projectexpo-ragmodel-menstrualhealth-activity-7252692597985394690-2fyw",
       image: "/stuffs/Certification/First price Awards/SriRamakrishna_project.png",
     },
     {
-      title: "VCET - DesignVerse First Place",
+      title: "Velammal College of Engineering and Technology — DesignVerse First Place",
       link: "https://www.linkedin.com/in/yamuna-bsvy/",
       image: "/stuffs/Certification/First price Awards/VCET.png",
     },
@@ -475,116 +528,76 @@ export const DATA = {
 
   certificationsList: [
     {
-      "name": "University of Michigan - Python for Everybody Specialization",
-      "image": "/stuffs/Certification/Certificates/Coursera Certificate 6.jpg"
+      name: "Harness Certified Continuous Delivery & GitOps Developer",
+      image: "/stuffs/Certification/Open Source Contributions/Harness Certified Continuous Delivery & GitOps Developer.jpg",
     },
     {
-      "name": "NVIDIA - Fundamentals of Deep Learning",
-      "image": "/stuffs/Certification/Certificates/NVIDIA.png"
+      name: "NVIDIA — Fundamentals of Deep Learning",
+      image: "/stuffs/Certification/Certificates/NVIDIA.png",
     },
     {
-      "name": "Sri Ramakrishna — Paper Presentation",
-      "image": "/stuffs/Certification/Certificates/SriRamakrishna_paper.jpg"
+      name: "Python for Everybody Specialization (University of Michigan)",
+      image: "/stuffs/Certification/Certificates/Coursera Certificate 6.jpg",
     },
     {
-      "name": "IBM - Python Project for Data Science",
-      "image": "/stuffs/Certification/Certificates/Coursera Certificate 7.jpg"
+      name: "IBM — Python Project for Data Science",
+      image: "/stuffs/Certification/Certificates/Coursera Certificate 7.jpg",
     },
     {
-      "name": "GreyLearn - C++ Programming",
-      "image": "/stuffs/Certification/Certificates/C++Programming_GreyLearn.jpg"
+      name: "MongoDB Basics for Students (Major League Hacking)",
+      image: "/stuffs/Certification/Open Source Contributions/MLH_MongoDB_Basics_for_Students_Certificate.jpg",
     },
     {
-      "name": "LinkedIn Learning - Getting Started as a Java Developer",
-      "image": "/stuffs/Certification/Certificates/LinkedIn Learning-Java.jpg"
+      name: "Cybersecurity for Beginners (Tata STRIVE, 40 hours)",
+      image: "/stuffs/Certification/Certificates/CYBERSECURITY.jpg",
     },
     {
-      "name": "Tata STRIVE - Cybersecurity for Beginners",
-      "image": "/stuffs/Certification/Certificates/CYBERSECURITY.jpg"
+      name: "National Programme on Technology Enhanced Learning (NPTEL) — Cloud Computing (Elite, 63%)",
+      badgeText: "NPTEL · Cloud Computing (Elite)",
     },
     {
-      "name": "GreyLearn - Advance Excel",
-      "image": "/stuffs/Certification/Certificates/AdvanceExcel_GreyLearn.jpg"
+      name: "National Programme on Technology Enhanced Learning (NPTEL) — Software Testing",
+      badgeText: "NPTEL · Software Testing",
     },
-    {
-      "name": "VCET — Idea Contest",
-      "image": "/stuffs/Certification/Certificates/Vcet_Idea_contest.jpg"
-    },
-    {
-      "name": "Thiagarajar College of Engineering - Robotics Workshop (MOBIUS 2K24)",
-      "image": "/stuffs/Certification/Certificates/TCE_Workshop.png"
-    }
   ],
 
   openSourceContributions: [
     {
-      "name": "Harness Certified Continuous Delivery & GitOps Developer",
-      "image": "/stuffs/Certification/Open Source Contributions/Harness Certified Continuous Delivery & GitOps Developer.jpg"
+      name: "Social Summer of Code Season 4 Contributor",
+      image: "/stuffs/Certification/Open Source Contributions/SSOC24_Cert.png",
     },
     {
-      "name": "GitHub Copilot Code Smarter Quest",
-      "image": "/stuffs/Certification/Open Source Contributions/MLH_GitHub_Copilot_Code_Smarter_Quest_certificate.png"
+      name: "Open Source Connect India Contributor",
+      image: "/stuffs/Certification/Open Source Contributions/open_2.png",
     },
     {
-      "name": "Social Summer of Code Season 4 Contributor",
-      "image": "/stuffs/Certification/Open Source Contributions/SSOC24_Cert.png"
+      name: "GitHub Copilot Code Smarter Quest (Major League Hacking)",
+      image: "/stuffs/Certification/Open Source Contributions/MLH_GitHub_Copilot_Code_Smarter_Quest_certificate.png",
     },
     {
-      "name": "MongoDB Basics for Students",
-      "image": "/stuffs/Certification/Open Source Contributions/MLH_MongoDB_Basics_for_Students_Certificate.jpg"
+      name: "GirlScript Summer of Code 2025 — Tech Contributor Badge",
+      image: "/stuffs/Certification/badges/Contributor's badge.jpg",
     },
     {
-      "name": "GitHub Copilot Prompt Quest",
-      "image": "/stuffs/Certification/Open Source Contributions/MLH_GitHub_Copilot_Prompt_certificate.png"
+      name: "SQL Badge",
+      image: "/stuffs/Certification/badges/badge_8.png",
     },
     {
-      "name": "Open Source Connect India (OSCI) Contributor",
-      "image": "/stuffs/Certification/Open Source Contributions/open_2.png"
+      name: "LeetCode 100 Days Badge 2025 & 50 Days Consistency Badge",
+      image: "/stuffs/Certification/badges/Leetcode.png",
     },
-    {
-      "name": "MLH Global Hack Week — Swag",
-      "image": "/stuffs/Certification/Open Source Contributions/open_4.jpg"
-    }
-  ],
-
-  platformBadges: [
-    {
-      "name": "Harness Continuous Delivery & GitOps Developer Badge",
-      "image": "/stuffs/Certification/badges/Harness Certified Continuous Delivery & GitOps Developer Badge.png"
-    },
-    {
-      "name": "Social Summer of Code — Contributor Badge",
-      "image": "/stuffs/Certification/badges/Contributor SSOC.png"
-    },
-    {
-      "name": "GSSoC 2025 — Tech Contributor Badge",
-      "image": "/stuffs/Certification/badges/Contributor's badge.jpg"
-    },
-    {
-      "name": "MLH — MongoDB Basics for Students Badge",
-      "image": "/stuffs/Certification/badges/mlh-mongodb-basics-for-students.png"
-    },
-    {
-      "name": "SQL Badge",
-      "image": "/stuffs/Certification/badges/badge_8.png"
-    },
-    {
-      "name": "LeetCode Badge",
-      "image": "/stuffs/Certification/badges/Leetcode.png"
-    }
   ],
 
   leetCodeStats: {
     username: "Yamuna_bsvy",
     profileUrl: "https://leetcode.com/u/Yamuna_bsvy/",
-    totalSolved: 324,
-    easy: 126,
-    medium: 157,
+    totalSolved: 327,
+    easy: 128,
+    medium: 158,
     hard: 41,
     contestRating: 1396,
     contestsAttended: 2,
-    activeDays: 116,
-    maxStreak: 36,
+    maxStreak: 54,
     languages: [
       { name: "Python", count: 176 },
       { name: "Java", count: 89 },
@@ -605,7 +618,10 @@ export const DATA = {
   ],
 
   upcoming: [
-    { title: "Drive2Hire Browser Extension", description: "AI-Assisted Placement FocusBar Browser Extension & research paper in preparation.", image: "/stuffs/Upcoming/Drive2Hire.png" },
-    { title: "AWS Generative AI Certification", description: "Ultimate AWS Certified Generative AI Developer Professional.", image: "/stuffs/Upcoming/logo.webp" },
+    {
+      title: "AWS Generative AI Developer Course (Udemy)",
+      description: "Course in progress covering generative AI workflows, prompting, and AWS integrations.",
+      image: "/stuffs/Upcoming/logo.webp",
+    },
   ],
 } as const;

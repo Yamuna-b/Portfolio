@@ -24,11 +24,11 @@ const fontSans = FontSans({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: "Yamuna B | Backend & Cloud Engineer",
+    default: "Yamuna B | Software Engineer",
     template: `%s | Yamuna B`,
   },
-  description: "Yamuna B - Backend / Cloud Engineer with AI specialization based in Madurai, India. Building practical software with FastAPI, Node.js, PostgreSQL, AWS, Docker, and GenAI.",
-  keywords: ["Yamuna B", "Backend Engineer", "Cloud Engineer", "AWS", "FastAPI", "Node.js", "Python", "Docker", "PostgreSQL", "Software Engineer Madurai"],
+  description: "Yamuna B - Software Engineer | Backend, Cloud & AI/ML based in Madurai, India. Building REST APIs, full-stack web apps, database-backed services, and ML-powered features.",
+  keywords: ["Yamuna B", "Software Engineer", "Backend Engineer", "Cloud", "FastAPI", "Node.js", "Python", "Docker", "PostgreSQL", "AI/ML"],
   authors: [{ name: "Yamuna B" }],
   creator: "Yamuna B",
   publisher: "Yamuna B",
@@ -36,8 +36,8 @@ export const metadata: Metadata = {
     canonical: DATA.url,
   },
   openGraph: {
-    title: "Yamuna B | Backend & Cloud Engineer",
-    description: "Backend / Cloud Engineer with AI specialization. Explore my projects, achievements, and open-source contributions.",
+    title: "Yamuna B | Software Engineer",
+    description: "Software Engineer | Backend, Cloud & AI/ML. Explore my projects, achievements, and open-source contributions.",
     url: DATA.url,
     siteName: "Yamuna B - Portfolio",
     locale: "en_US",
@@ -47,14 +47,14 @@ export const metadata: Metadata = {
         url: `${DATA.url}/yamuna_avatar.jpg`,
         width: 1200,
         height: 630,
-        alt: "Yamuna B - Backend & Cloud Engineer"
+        alt: "Yamuna B - Software Engineer"
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Yamuna B | Backend & Cloud Engineer',
-    description: 'Backend / Cloud Engineer with AI specialization based in Madurai, India.',
+    title: 'Yamuna B | Software Engineer',
+    description: 'Software Engineer | Backend, Cloud & AI/ML based in Madurai, India.',
     images: [`${DATA.url}/yamuna_avatar.jpg`],
   },
   robots: {

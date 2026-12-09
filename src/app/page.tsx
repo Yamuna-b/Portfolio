@@ -5,7 +5,7 @@ import { remarkMarks } from "@/lib/remark-marks";
 import { Highlight, type HighlightType } from "@/components/highlight";
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectTabs } from "@/components/project-tabs";
 import { ResumeCard } from "@/components/resume-card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -19,12 +19,14 @@ import { FlipAvatar } from "@/components/flip-avatar";
 import { GitHubHoverCard } from "@/components/github-hover-card";
 import { LinkedInHoverCard } from "@/components/linkedin-hover-card";
 import { GithubContributions } from "@/components/lazy-client";
+import { RandomQuote } from "@/components/random-quote";
+import { LiveHeroStats, LiveLeetCodeCard, LiveGitHubSubtitle } from "@/components/live-coding-stats";
 import { Award, BookOpen, Cpu, ExternalLink, FileText, MapPin, Sparkles, Trophy, CheckCircle2, ArrowRight, Users, BriefcaseBusiness, GraduationCap } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
 const HOME_DESCRIPTION =
-  "Yamuna B - Backend / Cloud Engineer with AI specialization from Madurai, India. Building practical APIs, cloud services, and AI solutions.";
+  "Yamuna B - Software Engineer | Backend, Cloud & AI/ML from Madurai, India. Building reliable REST APIs, full-stack web apps, and ML-powered features.";
 
 export const metadata: Metadata = {
   title: DATA.name,
@@ -99,6 +101,10 @@ export default function Page() {
                   <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs text-primary font-semibold">
                     Graduating 2027
                   </span>
+                  <span>·</span>
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs text-emerald-700 dark:text-emerald-300 font-medium">
+                    {DATA.relocation}
+                  </span>
                 </div>
               </BlurFade>
               <BlurFadeText
@@ -152,26 +158,7 @@ export default function Page() {
 
           {/* Proof points / Stats */}
           <BlurFade delay={BLUR_FADE_DELAY * 3}>
-            <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-xs sm:text-sm text-muted-foreground">
-              {DATA.stats.map((stat, i) => (
-                <li key={stat.label} className="flex items-baseline gap-x-3">
-                  <a
-                    href={stat.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="whitespace-nowrap hover:underline flex items-baseline gap-1.5"
-                  >
-                    <span className="font-bold tabular-nums text-foreground">{stat.value}</span>{" "}
-                    <span className="text-muted-foreground">{stat.label}</span>
-                  </a>
-                  {i < DATA.stats.length - 1 && (
-                    <span aria-hidden className="hidden text-muted-foreground/40 sm:inline">
-                      ·
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            <LiveHeroStats />
           </BlurFade>
 
           {/* Social links */}
@@ -218,33 +205,19 @@ export default function Page() {
                 );
               })}
             </div>
+            <div className="pt-4">
+              <RandomQuote quotes={DATA.quotes} />
+            </div>
           </BlurFade>
         </div>
       </section>
 
-      {/* ─── QUOTES / PHILOSOPHY ─── */}
-      <section id="philosophy">
-        <BlurFade delay={BLUR_FADE_DELAY * 4}>
-          <div className="rounded-2xl border border-border/60 bg-card/40 p-6 backdrop-blur-sm">
-            <SectionLabel label="Engineering Philosophy" />
-            <h2 className="mt-1 text-lg font-bold tracking-tight">"I turn ideas into dependable systems."</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {DATA.quotes.map((quote, idx) => (
-                <blockquote key={idx} className="relative rounded-xl border border-border/50 border-l-2 border-l-primary/60 bg-gradient-to-br from-primary/5 to-background/70 p-5 sm:p-6">
-                  <p className="font-serif text-base leading-relaxed text-foreground/90 sm:text-lg">“{quote}”</p>
-                </blockquote>
-              ))}
-            </div>
-          </div>
-        </BlurFade>
-      </section>
-
-      {/* ─── SYSTEMS WORKFLOW (01-06) ─── */}
+      {/* ─── HOW I BUILD (01-07) ─── */}
       <section id="workflow">
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
           <SectionLabel label="Development Lifecycle" />
-          <h2 className="mt-1 text-xl font-bold tracking-tight">The Systems I Work With</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <h2 className="mt-1 text-xl font-bold tracking-tight">How I Build</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {DATA.systems.map((sys) => (
               <div key={sys.step} className="group relative overflow-hidden rounded-xl border border-border/50 bg-card/40 p-3.5 transition-all hover:border-border hover:bg-card/80">
                 <span className="text-2xl font-extrabold text-muted-foreground/30 group-hover:text-primary/40 transition-colors">
@@ -266,16 +239,7 @@ export default function Page() {
             <h2 className="mt-1.5 text-xl font-bold tracking-tight">Featured Work & Systems</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 6.5}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-2">
-              {DATA.projects.map((project) => (
-                <div key={project.title} className="relative overflow-hidden rounded-xl">
-                  <ProjectCard
-                    {...project}
-                    tags={Array.from(project.technologies)}
-                  />
-                </div>
-              ))}
-            </div>
+            <ProjectTabs />
           </BlurFade>
         </div>
       </section>
@@ -318,35 +282,48 @@ export default function Page() {
         <BlurFade delay={BLUR_FADE_DELAY * 8}>
           <SectionLabel label="Research & Publications" />
           <h2 className="mt-1.5 text-xl font-bold tracking-tight">IEEE Conference Publication</h2>
-          <div className="mt-3 overflow-hidden rounded-xl border border-border/60 bg-card/40 p-4 sm:p-5">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex-1 space-y-1.5">
+          <div className="mt-3 overflow-hidden rounded-xl border border-border/60 bg-card/40 p-5 sm:p-6">
+            <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+              <div className="flex-1 space-y-2.5">
                 <div className="inline-flex items-center gap-2">
                   <Badge variant="outline" className="text-xs border-primary/40 text-primary">
                     IEEE AIDE 2025
                   </Badge>
                   <span className="text-xs text-muted-foreground">Conference Paper</span>
                 </div>
-                <h3 className="text-base font-semibold">Carbon Footprint Awareness and Mitigation Research</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Published research exploring software-based carbon tracking, energy awareness models, and mitigation strategies presented at IEEE AIDE 2025.
+                <h3 className="text-base sm:text-lg font-semibold">ECOSAUR: Carbon Footprint Awareness and Mitigation Research</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {DATA.publication.description}
                 </p>
+                <div className="pt-1">
+                  <a
+                    href={DATA.publication.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium hover:bg-muted transition-colors"
+                  >
+                    View Publication
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                </div>
               </div>
-              <a
-                href={DATA.publication.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-3.5 py-2 text-xs font-medium hover:bg-muted transition-colors shrink-0"
-              >
-                View Publication
-                <ExternalLink className="size-3.5" />
-              </a>
+              {DATA.publication.image && (
+                <a
+                  href={DATA.publication.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full md:w-[420px] shrink-0 overflow-hidden rounded-lg border border-border/40 bg-muted/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  aria-label="Open full IEEE publication certificate"
+                >
+                  <img
+                    src={DATA.publication.image}
+                    alt="IEEE Publication"
+                    loading="lazy"
+                    className="block max-h-72 w-full object-contain"
+                  />
+                </a>
+              )}
             </div>
-            {DATA.publication.image && (
-              <div className="mt-4 overflow-hidden rounded-lg border border-border/40">
-                <img src={DATA.publication.image} alt="IEEE Publication" className="block h-auto w-full object-contain" />
-              </div>
-            )}
           </div>
         </BlurFade>
       </section>
@@ -388,52 +365,7 @@ export default function Page() {
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {/* LeetCode Card */}
-            <div className="min-w-0 w-full rounded-xl border border-border/60 bg-card/40 p-4 sm:p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-2">
-                  <Icons.leetcode className="size-6 text-amber-500" />
-                  <div>
-                    <h3 className="text-sm font-semibold">LeetCode Profile</h3>
-                    <p className="text-xs text-muted-foreground">@{DATA.leetCodeStats.username}</p>
-                  </div>
-                </div>
-                <a
-                  href={DATA.leetCodeStats.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-primary hover:underline inline-flex items-center gap-1"
-                >
-                  View Profile <ExternalLink className="size-3" />
-                </a>
-              </div>
-
-              <div className="grid grid-cols-2 min-[420px]:grid-cols-4 gap-2 text-center pt-2">
-                <div className="rounded-lg bg-background/60 p-2 border border-border/40">
-                  <span className="text-lg font-bold text-foreground">{DATA.leetCodeStats.totalSolved}</span>
-                  <p className="text-[10px] text-muted-foreground">Total Solved</p>
-                </div>
-                <div className="rounded-lg bg-emerald-500/10 p-2 border border-emerald-500/20">
-                  <span className="text-lg font-bold text-emerald-500">{DATA.leetCodeStats.easy}</span>
-                  <p className="text-[10px] text-emerald-600 dark:text-emerald-400">Easy</p>
-                </div>
-                <div className="rounded-lg bg-amber-500/10 p-2 border border-amber-500/20">
-                  <span className="text-lg font-bold text-amber-500">{DATA.leetCodeStats.medium}</span>
-                  <p className="text-[10px] text-amber-600 dark:text-amber-400">Medium</p>
-                </div>
-                <div className="rounded-lg bg-rose-500/10 p-2 border border-rose-500/20">
-                  <span className="text-lg font-bold text-rose-500">{DATA.leetCodeStats.hard}</span>
-                  <p className="text-[10px] text-rose-600 dark:text-rose-400">Hard</p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1 border-t border-border/40">
-                <span><strong>Rating:</strong> {DATA.leetCodeStats.contestRating}</span>
-
-                <span><strong>Active Days:</strong> {DATA.leetCodeStats.activeDays}</span>
-
-                <span><strong>Max Streak:</strong> {DATA.leetCodeStats.maxStreak} days</span>
-              </div>
-            </div>
+            <LiveLeetCodeCard />
 
             {/* GitHub Card */}
             <div className="min-w-0 w-full rounded-xl border border-border/60 bg-card/40 p-4 sm:p-5 space-y-4">
@@ -442,7 +374,7 @@ export default function Page() {
                   <Icons.github className="size-6 text-foreground" />
                   <div>
                     <h3 className="text-sm font-semibold">GitHub Activity</h3>
-                    <p className="text-xs text-muted-foreground">140+ contributions in the last year</p>
+                    <LiveGitHubSubtitle />
                   </div>
                 </div>
                 <a
@@ -464,43 +396,68 @@ export default function Page() {
 
       {/* ─── SKILLS ─── */}
       <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-3">
+        <div className="flex min-h-0 flex-col gap-y-4">
           <BlurFade delay={BLUR_FADE_DELAY * 11}>
             <SectionLabel label="Technologies" />
             <h2 className="mt-1.5 text-xl font-bold tracking-tight">Tools & Tech Stack</h2>
           </BlurFade>
           <BlurFade delay={BLUR_FADE_DELAY * 11.5}>
-            <div className="flex flex-wrap gap-2">
-              {DATA.skills.map((skill) => (
-                <Badge key={skill.name} variant="secondary" className="inline-flex items-center gap-1.5 border border-border/50 px-3 py-1.5 text-xs sm:text-sm font-medium">
-                  {"customIcon" in skill ? (
-                    <skill.customIcon className="size-4" />
-                  ) : (
-                    <FontAwesomeIcon icon={skill.icon} className="size-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(["Languages", "Backend", "Frontend", "Databases", "DevOps & Cloud", "ML/Data"] as const).map((category) => {
+                const items = DATA.skills.filter((s) => s.category === category);
+                return (
+                  <div key={category} className="rounded-xl border border-border/50 bg-card/40 p-3.5 space-y-2">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{category}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {items.map((skill) => (
+                        <Badge key={skill.name} variant="secondary" className="inline-flex items-center gap-1.5 border border-border/50 px-2.5 py-1 text-xs font-medium">
+                          {"customIcon" in skill ? (
+                            <skill.customIcon className="size-3.5" />
+                          ) : (
+                            <FontAwesomeIcon icon={skill.icon} className="size-3.5" />
+                          )}
+                          {skill.name}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </BlurFade>
         </div>
       </section>
 
-      {[
-        { id: "certifications", label: "Credentials", title: "Certifications & Courses", items: DATA.certificationsList },
-        { id: "open-source", label: "Community & Collaboration", title: "Open Source Contributions", items: DATA.openSourceContributions },
-        { id: "platform-badges", label: "Platform Achievements", title: "Platform Badges", items: DATA.platformBadges },
-      ].map((group) => (
+      {(
+        [
+          { id: "certifications", label: "Credentials", title: "Certifications & Courses", items: DATA.certificationsList },
+          { id: "open-source", label: "Community & Consistency", title: "Open Source & Badges", items: DATA.openSourceContributions },
+        ] as {
+          id: string;
+          label: string;
+          title: string;
+          items: readonly { name: string; image?: string; badgeText?: string }[];
+        }[]
+      ).map((group) => (
         <section key={group.id} id={group.id} aria-labelledby={group.id + "-heading"}>
           <BlurFade delay={BLUR_FADE_DELAY * 12}>
             <SectionLabel label={group.label} />
             <h2 id={group.id + "-heading"} className="mt-1.5 text-xl font-bold tracking-tight">{group.title}</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
               {group.items.map((item) => (
-                <div key={item.image} className="self-start overflow-hidden rounded-xl border border-border/50 bg-card/40 transition-all hover:border-border">
-                  <a href={item.image} target="_blank" rel="noopener noreferrer" className="block bg-muted/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={"Open full image: " + item.name}>
-                    <img src={item.image} alt={item.name} loading="lazy" className="block h-auto w-full object-contain" />
-                  </a>
+                <div key={item.name} className="flex flex-col overflow-hidden rounded-xl border border-border/50 bg-card/40 transition-all hover:border-border">
+                  {item.image ? (
+                    <a href={item.image} target="_blank" rel="noopener noreferrer" className="flex h-40 sm:h-44 items-center justify-center bg-muted/20 p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label={"Open full image: " + item.name}>
+                      <img src={item.image} alt={item.name} loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
+                    </a>
+                  ) : (
+                    <div className="flex h-40 sm:h-44 flex-col items-center justify-center gap-2 bg-muted/20 p-4 text-center">
+                      <Award className="size-8 text-primary/70" aria-hidden="true" />
+                      <span className="text-xs font-semibold text-muted-foreground">
+                        {item.badgeText ?? item.name}
+                      </span>
+                    </div>
+                  )}
                   <p className="border-t border-border/40 p-3 text-xs font-medium leading-relaxed text-foreground">{item.name}</p>
                 </div>
               ))}
@@ -539,7 +496,7 @@ export default function Page() {
             {DATA.volunteerActivities.map((vol) => (
               <div key={vol.title} className="overflow-hidden rounded-xl border border-border/50 bg-card/40">
                 <img src={vol.image} alt={vol.title} className="block h-auto w-full object-contain" />
-                <div className="p-3 text-xs font-semibold text-foreground text-center">
+                <div className="p-3.5 text-sm sm:text-base font-semibold text-foreground text-center">
                   {vol.title}
                 </div>
               </div>
@@ -548,18 +505,23 @@ export default function Page() {
         </BlurFade>
       </section>
 
-      {/* ─── UPCOMING / BUILDING NEXT ─── */}
+      {/* ─── CURRENTLY LEARNING ─── */}
       <section id="upcoming">
         <BlurFade delay={BLUR_FADE_DELAY * 14}>
-          <SectionLabel label="Future Outlook" />
-          <h2 className="mt-1.5 text-xl font-bold tracking-tight">What I Am Building Next</h2>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <SectionLabel label="Continuous Growth" />
+          <h2 className="mt-1.5 text-xl font-bold tracking-tight">Currently Learning</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-1 md:max-w-2xl">
             {DATA.upcoming.map((item) => (
-              <div key={item.title} className="flex flex-col gap-4 rounded-xl border border-border/60 bg-card/40 p-4">
-                <img src={item.image} alt={item.title} className="block h-auto w-full rounded-lg object-contain border border-border/40" />
-                <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{item.description}</p>
+              <div key={item.title} className="flex flex-col sm:flex-row sm:items-center gap-5 rounded-xl border border-border/60 bg-card/40 p-5 sm:p-6">
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  className="h-28 w-full sm:h-32 sm:w-48 shrink-0 rounded-lg object-contain border border-border/40 bg-background/60 p-2"
+                />
+                <div className="space-y-1.5 min-w-0">
+                  <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">{item.description}</p>
                 </div>
               </div>
             ))}
@@ -578,7 +540,7 @@ export default function Page() {
             </a>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">Read my resume below, with no download needed.</p>
-          <div className="mt-4 overflow-hidden rounded-xl border border-border/60 bg-white">
+          <div className="mt-4 max-w-4xl overflow-hidden rounded-xl border border-border/60 bg-white">
             <img
               src="/resume-preview/page-1.png"
               alt="Yamuna B resume: education, technical skills, experience, projects, achievements, and certifications. Open the full PDF for selectable text and links."
@@ -640,8 +602,8 @@ export default function Page() {
             <div className="relative z-10 flex flex-col items-center justify-center space-y-6">
               <SectionLabel label="Get in touch" />
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Let’s build something dependable.</h2>
-              <p className="max-w-[500px] text-sm text-muted-foreground">
-                Open to backend, cloud, and software-development roles. Feel free to reach out via email or WhatsApp.
+              <p className="max-w-[520px] text-sm text-muted-foreground">
+                Open to Software Engineer, Backend, Cloud/DevOps, Full-Stack, and AI/ML roles. Reach me by email or WhatsApp.
               </p>
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
@@ -655,7 +617,7 @@ export default function Page() {
                   {DATA.contact.email}
                 </a>
                 <a
-                  href={DATA.contact.phone}
+                  href={DATA.contact.social.WhatsApp.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-600 dark:text-emerald-400 transition-all hover:-translate-y-0.5"
@@ -676,7 +638,7 @@ export default function Page() {
             <div className="space-y-2">
               <p className="text-sm font-medium">{DATA.name}</p>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Backend / Cloud Engineer from India.
+                Software Engineer (Backend, Cloud & AI/ML).
                 <br />Building practical software and cloud solutions.
               </p>
             </div>

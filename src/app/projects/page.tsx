@@ -7,20 +7,20 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Projects by Yamuna B: MoneyMirror, LogBeacon, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and Drive2Hire.",
+  description: "Projects by Yamuna B: MoneyMirror, LogLens, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and ExoVision AI.",
   alternates: {
     canonical: `${DATA.url}/projects`,
   },
   openGraph: {
     title: `Projects | ${DATA.name}`,
-    description: "Projects by Yamuna B: MoneyMirror, LogBeacon, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and Drive2Hire.",
+    description: "Projects by Yamuna B: MoneyMirror, LogLens, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and ExoVision AI.",
     url: `${DATA.url}/projects`,
     images: [{ url: `${DATA.url}/yamuna_avatar.jpg`, width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Projects | ${DATA.name}`,
-    description: "Projects by Yamuna B: MoneyMirror, LogBeacon, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and Drive2Hire.",
+    description: "Projects by Yamuna B: MoneyMirror, LogLens, MarineTaxaAi, NammaOorFix, Realtime Support Chat, Petimony, RailwayPorterSeva, and ExoVision AI.",
     images: [`${DATA.url}/yamuna_avatar.jpg`],
   },
 };

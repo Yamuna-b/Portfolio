@@ -113,6 +113,9 @@ export function ProjectCard({
         ) : (
           <Link
             href={href || "#"}
+            target={href?.startsWith("http") ? "_blank" : undefined}
+            rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+            aria-label={`Open ${title} on GitHub`}
             className="block shrink-0 cursor-pointer relative bg-muted/20"
           >
             {image && (
@@ -162,7 +165,13 @@ export function ProjectCard({
           {links && links.length > 0 && (
             <div className="flex flex-row flex-wrap items-start gap-1">
               {links?.map((link, idx) => (
-                <Link href={link?.href} key={idx} target="_blank">
+                <Link
+                  href={link?.href}
+                  key={idx}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} — ${link.type}`}
+                >
                   <Badge key={idx} className="flex gap-2 px-2 py-1 text-[10px]">
                     {link.icon}
                     {link.type}

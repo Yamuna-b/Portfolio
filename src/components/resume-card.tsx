@@ -162,8 +162,17 @@ export const ResumeCard = ({
     );
   }
 
+  if (!href || href === "#") {
+    return card;
+  }
+
   return (
-    <Link href={href || "#"} className="block cursor-pointer">
+    <Link
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+      className="block cursor-pointer"
+    >
       {card}
     </Link>
   );

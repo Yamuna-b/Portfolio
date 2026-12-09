@@ -18,7 +18,7 @@ export function PersonSchema() {
             DATA.contact.social.LinkedIn.url,
             DATA.contact.social.LeetCode.url,
           ],
-          jobTitle: "Backend / Cloud Engineer",
+          jobTitle: "Software Engineer",
           worksFor: {
             "@type": "Organization",
             name: "Velammal College of Engineering and Technology"

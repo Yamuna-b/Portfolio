@@ -2,21 +2,21 @@
 
 > Yamuna B's personal portfolio.
 
-Yamuna B is a Backend / Cloud Engineer with AI specialization from Madurai, Tamil Nadu, India. She is a final-year Computer Science student at Velammal College of Engineering and Technology (Graduating 2027). She builds practical software including REST APIs, database systems, AWS cloud deployments, and GenAI features.
+Yamuna B is a Software Engineer | Backend, Cloud & AI/ML from Madurai, Tamil Nadu, India. She is a final-year Computer Science student at Velammal College of Engineering and Technology (Graduating 2027). She builds dependable software including REST APIs, full-stack web apps, database-backed services, Docker & GitHub Actions deployments, and ML-powered features.
 
 ## Main Links
 - [Home](https://yamuna-b.vercel.app): Portfolio homepage with projects, skills, work experience, achievements, and contact details.
-- [Projects](https://yamuna-b.vercel.app/#projects): Portfolio of software systems built with Python, FastAPI, Node.js, Express, React, PostgreSQL, MongoDB, Docker, and AWS.
+- [Projects](https://yamuna-b.vercel.app/#projects): Portfolio of software systems built with Python, FastAPI, Node.js, Express, React, PostgreSQL, MongoDB, and Docker.
 
 ## Featured Projects
-- [MoneyMirror](https://github.com/Yamuna-b/Money_Mirror): Personal finance digital twin built with Python, FastAPI, PostgreSQL, SQLite, Docker, GitHub Actions, and Hugging Face.
-- [LogBeacon](https://github.com/Yamuna-b/LogBeacon): Structured log analysis backend supporting filtering, incident linking, and summarization built with React, Node.js, Express, PostgreSQL, Prisma, Zod, and Vercel/Render.
+- [MoneyMirror](https://github.com/Yamuna-b/MoneyMirror): Personal finance digital twin built with Python, FastAPI, PostgreSQL, SQLite, Docker, GitHub Actions, Pytest, and Hugging Face Spaces.
+- [LogLens](https://github.com/Yamuna-b/LogLens): Structured log analysis platform supporting filtering, incident linking, and optional AI-powered debugging summaries built with React, Node.js, Express, PostgreSQL, Prisma, Zod, and Vercel/Render.
 - [MarineTaxaAi](https://github.com/Yamuna-b/MarineTaxaAi): eDNA sequence classification pipeline for marine species prediction using Python, FastAPI, Streamlit, scikit-learn, NumPy, pandas, Biopython, and Plotly.
 - [NammaOorFix](https://github.com/Yamuna-b/NammaOorFix): Civic issue reporting portal with React/Vite, Node.js, Express, MongoDB, JWT, and geospatial clustering.
 - [Realtime Support Chat](https://github.com/Yamuna-b/client-support-realtime-chat): Real-time helpdesk chat widget built with Node.js, Express, Socket.io, and Firebase.
 
 ## Research & Honors
-- [IEEE AIDE 2025 Paper](https://ieeexplore.ieee.org/document/10986878): Carbon footprint awareness and mitigation research publication.
+- [IEEE AIDE 2025 Paper](https://ieeexplore.ieee.org/document/10986878): ECOSAUR carbon footprint awareness and mitigation research publication.
 - Kalasalingam Designthon First Place
 - Sri Ramakrishna Techathon Gold Rank
 - VCET DesignVerse First Place
