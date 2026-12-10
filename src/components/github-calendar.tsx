@@ -28,7 +28,7 @@ function getRecentRangeLabel() {
   const now = new Date();
   const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short" });
-  return `${fmt.format(prev)} – ${fmt.format(now)} (up to today)`;
+  return `${fmt.format(prev)} – ${fmt.format(now)}`;
 }
 
 export function GithubContributions() {

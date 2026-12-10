@@ -548,11 +548,11 @@ export const DATA = {
       image: "/stuffs/Certification/Open Source Contributions/MLH_MongoDB_Basics_for_Students_Certificate.jpg",
     },
     {
-      name: "Cybersecurity for Beginners (Tata STRIVE, 40 hours)",
+      name: "Cybersecurity for Beginners (Tata STRIVE)",
       image: "/stuffs/Certification/Certificates/CYBERSECURITY.jpg",
     },
     {
-      name: "National Programme on Technology Enhanced Learning (NPTEL) — Cloud Computing (Elite, 63%)",
+      name: "National Programme on Technology Enhanced Learning (NPTEL) — Cloud Computing (Elite)",
       badgeText: "NPTEL · Cloud Computing (Elite)",
     },
     {
