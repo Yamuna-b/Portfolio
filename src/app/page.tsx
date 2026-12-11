@@ -363,7 +363,7 @@ export default function Page() {
           <SectionLabel label="Consistency & Problem Solving" />
           <h2 className="mt-1.5 text-xl font-bold tracking-tight">Coding Activity & LeetCode</h2>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 grid-cols-1">
             {/* LeetCode Card */}
             <LiveLeetCodeCard />
 

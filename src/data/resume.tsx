@@ -1,7 +1,7 @@
 import { Icons } from "@/components/icons";
 import { HomeIcon, FolderIcon, Award, BookOpen, ShieldCheck } from "lucide-react";
 import { faReact, faNodeJs, faGitAlt, faTypescript, faDocker, faPython, faJava, faJs, faHtml5, faCss3Alt, faAws } from "@fortawesome/free-brands-svg-icons";
-import { faLeaf, faDatabase, faServer, faBrain, faCode, faVial } from "@fortawesome/free-solid-svg-icons";
+import { faDatabase } from "@fortawesome/free-solid-svg-icons";
 
 export const DATA = {
   name: "Yamuna B",
@@ -43,25 +43,25 @@ export const DATA = {
   skills: [
     { name: "Java", icon: faJava, category: "Languages" },
     { name: "Python", icon: faPython, category: "Languages" },
-    { name: "C++", icon: faCode, category: "Languages" },
+    { name: "C++", customIcon: Icons.cplusplus, category: "Languages" },
     { name: "JavaScript", icon: faJs, category: "Languages" },
     { name: "TypeScript", icon: faTypescript, category: "Languages" },
-    { name: "FastAPI", icon: faServer, category: "Backend" },
+    { name: "FastAPI", customIcon: Icons.fastapi, category: "Backend" },
     { name: "Node.js", icon: faNodeJs, category: "Backend" },
-    { name: "Express.js", icon: faServer, category: "Backend" },
-    { name: "REST APIs", icon: faServer, category: "Backend" },
-    { name: "Pytest", icon: faVial, category: "Backend" },
+    { name: "Express.js", customIcon: Icons.express, category: "Backend" },
+    { name: "REST APIs", customIcon: Icons.restapi, category: "Backend" },
+    { name: "Pytest", customIcon: Icons.pytest, category: "Backend" },
     { name: "HTML5", icon: faHtml5, category: "Frontend" },
     { name: "CSS3", icon: faCss3Alt, category: "Frontend" },
     { name: "React", icon: faReact, category: "Frontend" },
-    { name: "PostgreSQL", icon: faDatabase, category: "Databases" },
-    { name: "MongoDB", icon: faLeaf, category: "Databases" },
-    { name: "SQLite", icon: faDatabase, category: "Databases" },
+    { name: "PostgreSQL", customIcon: Icons.postgresql, category: "Databases" },
+    { name: "MongoDB", customIcon: Icons.mongodb, category: "Databases" },
+    { name: "SQLite", customIcon: Icons.sqlite, category: "Databases" },
     { name: "Docker", icon: faDocker, category: "DevOps & Cloud" },
     { name: "Git", icon: faGitAlt, category: "DevOps & Cloud" },
-    { name: "GitHub Actions", customIcon: Icons.github, category: "DevOps & Cloud" },
-    { name: "AWS (learning)", icon: faAws, category: "DevOps & Cloud" },
-    { name: "scikit-learn", icon: faBrain, category: "ML/Data" },
+    { name: "GitHub Actions", customIcon: Icons.githubactions, category: "DevOps & Cloud" },
+    { name: "AWS", icon: faAws, category: "DevOps & Cloud" },
+    { name: "scikit-learn", customIcon: Icons.scikitlearn, category: "ML/Data" },
   ],
 
   tools: [
@@ -255,11 +255,6 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
         {
-          type: "Demo Video",
-          href: "https://drive.google.com/file/d/1H01AjMrU8kZ_mYTkO4IgUO7lQl5zsw2s/view?usp=sharing",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Live Website (AWS)",
           href: "http://moneymirror-prod-alb-2116618089.ap-south-1.elb.amazonaws.com/",
           icon: <Icons.globe className="size-3" />,
@@ -300,11 +295,6 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
         {
-          type: "Demo Video",
-          href: "https://drive.google.com/file/d/1VIW1KpCmgK-CLCpHbwdMd8BppwnZfHd-/view?usp=sharing",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Live Website",
           href: "https://log-lens-umber.vercel.app/",
           icon: <Icons.globe className="size-3" />,
@@ -339,11 +329,6 @@ export const DATA = {
           icon: <Icons.github className="size-3" />,
         },
         {
-          type: "Demo Video",
-          href: "https://drive.google.com/file/d/1aZN2iFA1QZwSP_ftBbqv21tr_xtpykPB/view?usp=sharing",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
           type: "Live Website",
           href: "https://marine-taxa-ai.vercel.app",
           icon: <Icons.globe className="size-3" />,
@@ -359,7 +344,7 @@ export const DATA = {
     },
     {
       title: "NammaOorFix",
-      category: "featured" as const,
+      category: "other" as const,
       href: "https://github.com/Yamuna-b/NammaOorFix",
       dates: "2025",
       active: true,
@@ -389,7 +374,7 @@ export const DATA = {
     },
     {
       title: "Realtime Support Chat",
-      category: "featured" as const,
+      category: "other" as const,
       href: "https://github.com/Yamuna-b/client-support-realtime-chat",
       dates: "2025",
       active: true,
@@ -553,11 +538,11 @@ export const DATA = {
     },
     {
       name: "National Programme on Technology Enhanced Learning (NPTEL) — Cloud Computing (Elite)",
-      badgeText: "NPTEL · Cloud Computing (Elite)",
+      image: "/stuffs/Certification/Certificates/NPTEL_Cloud_Computing.jpg",
     },
     {
       name: "National Programme on Technology Enhanced Learning (NPTEL) — Software Testing",
-      badgeText: "NPTEL · Software Testing",
+      image: "/stuffs/Certification/Certificates/NPTEL_Software_Testing.jpg",
     },
   ],
 
@@ -619,8 +604,8 @@ export const DATA = {
 
   upcoming: [
     {
-      title: "AWS Generative AI Developer Course (Udemy)",
-      description: "Course in progress covering generative AI workflows, prompting, and AWS integrations.",
+      title: "AWS Certified Generative AI Developer - Professional",
+      description: "Currently preparing for AWS Certified Generative AI Developer - Professional, covering generative AI workflows, prompting, and AWS integrations.",
       image: "/stuffs/Upcoming/logo.webp",
     },
   ],
