@@ -265,7 +265,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/stuffs/Projects/MoneyMirror.png",
+      image: "/stuffs/Projects/MoneyMirror.jpg",
       video: "",
     },
     {
@@ -300,7 +300,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/stuffs/Projects/LogBeacon.png",
+      image: "/stuffs/Projects/LogLens.png",
       video: "",
     },
     {
@@ -339,7 +339,7 @@ export const DATA = {
           icon: <Icons.globe className="size-3" />,
         },
       ],
-      image: "/stuffs/Projects/MarineTaxaAI.png",
+      image: "/stuffs/Projects/MarineTaxaAI.jpg",
       video: "",
     },
     {
